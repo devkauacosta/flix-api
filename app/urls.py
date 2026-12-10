@@ -7,8 +7,16 @@ from actors.views import ActorListCreateView, ActorRetrieveUpdateDestroyView
 urlpatterns = [
     path('admin/', admin.site.urls),
     
-    path('genres/', GenreCreateListView.as_view(), name='genre-reate-list'),
-    path('genres/<int:pk>/', GenreRetrieveUpdateDestroyView.as_view(), name='genre-detail-view'),
+    path(
+        'flix-api/genres/', 
+        GenreCreateListView.as_view(), 
+        name='genre-create-list'
+    ),
+    path(
+        'flix-api/genres/<int:pk>/', 
+        GenreRetrieveUpdateDestroyView.as_view(), 
+        name='genre-detail-view'
+    ),
     
     path(
         'flix-api/actors/', 

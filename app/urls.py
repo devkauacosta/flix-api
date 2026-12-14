@@ -2,6 +2,7 @@ from django.contrib import admin
 from django.urls import path
 from genres.views import GenreCreateListView, GenreRetrieveUpdateDestroyView
 from actors.views import ActorListCreateView, ActorRetrieveUpdateDestroyView
+from movies.views import MovieListCreateView, MovieRetrieveUpdateDestroView
 
 
 urlpatterns = [
@@ -27,5 +28,16 @@ urlpatterns = [
         'flix-api/actors/<int:pk>/', 
         ActorRetrieveUpdateDestroyView.as_view(), 
         name='actor-detail-view'
+    ),
+
+    path(
+        'flix-api/movies/',
+        MovieListCreateView.as_view(),
+        name='movies-create-list'
+    ),
+    path(
+        'flix-api/movies/<int:pk>/',
+        MovieRetrieveUpdateDestroView.as_view(),
+        name='movie-detail-view'
     ),
 ]

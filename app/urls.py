@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.urls import path
-from genres.views import GenreCreateListView, GenreRetrieveUpdateDestroyView
+from genres.views import GenreListCreateView, GenreRetrieveUpdateDestroyView
 from actors.views import ActorListCreateView, ActorRetrieveUpdateDestroyView
 from movies.views import MovieListCreateView, MovieRetrieveUpdateDestroView
 
@@ -10,7 +10,7 @@ urlpatterns = [
     
     path(
         'flix-api/genres/', 
-        GenreCreateListView.as_view(), 
+        GenreListCreateView.as_view(), 
         name='genre-create-list'
     ),
     path(

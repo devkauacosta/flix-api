@@ -3,7 +3,7 @@ from genres.models import Genre
 from genres.serializers import GenreSerializer
 
 
-class GenreCreateListView(generics.ListCreateAPIView):
+class GenreListCreateView(generics.ListCreateAPIView):
     queryset = Genre.objects.all() # Todos os objetos da tabela Genre
     serializer_class = GenreSerializer 
 
